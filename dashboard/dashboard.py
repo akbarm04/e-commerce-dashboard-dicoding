@@ -33,13 +33,17 @@ with st.sidebar:
     min_date = all_df["order_purchase_timestamp"].min().date()
     max_date = all_df["order_purchase_timestamp"].max().date()
     
-    # Filter rentang waktu
-    start_date, end_date = st.date_input(
-        label='Rentang Waktu Transaksi',
-        value=[min_date, max_date],
-        min_value=min_date,
-        max_value=max_date
-    )
+    # Filter rentang waktu 
+    try:
+        start_date, end_date = st.date_input(
+            label='Rentang Waktu Transaksi',
+            value=[min_date, max_date],
+            min_value=min_date,
+            max_value=max_date
+        )
+    except ValueError:
+        st.error("⚠️ Mohon pilih rentang waktu yang lengkap (Tanggal Awal dan Tanggal Akhir) pada kalender untuk menampilkan data.")
+        st.stop()
 
 # --- FILTER DATA UTAMA BERDASARKAN SIDEBAR ---
 main_df = all_df[(all_df["order_purchase_timestamp"].dt.date >= start_date) & 
